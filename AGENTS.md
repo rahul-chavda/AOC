@@ -1,0 +1,1 @@
+Use Bun whenever possible for JavaScript and TypeScript project tasks: install dependencies with `bun install`, run scripts with `bun run`, execute files with `bun`, run tests with `bun test`, and build with `bun build`. Prefer Bun over Node.js, npm, pnpm, yarn, and other tools when Bun can do the job.

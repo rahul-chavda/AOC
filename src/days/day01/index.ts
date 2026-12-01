@@ -1,65 +1,22 @@
-import { readLines } from "../../utils/input.ts";
+import { readLines, sum, parseNumbers } from "../../utils/input.ts";
 
 const DAY = 1;
 
 async function part1(): Promise<number> {
   const lines = await readLines(DAY);
   
-  let dialPointer = 50;
-  const dialerLength = 100;
-  let dialerPointingCounter = 0;
-
-  for (const rotationInstruction of lines) {
-    const direction = rotationInstruction[0];
-    const steps = parseInt(rotationInstruction.slice(1));
-
-    if (direction === 'L') {
-      dialPointer = dialPointer - steps;
-    } else {
-      dialPointer = dialPointer + steps;
-    }
-
-    if (dialPointer < 0) {
-      dialPointer = dialerLength + dialPointer;
-    }
-
-    dialPointer = dialPointer % dialerLength;
-
-    if (dialPointer === 0) {
-      dialerPointingCounter++;
-    }
-  }
+  // TODO: Implement part 1
+  console.log("Sample input:", lines.slice(0, 5));
   
-  return dialerPointingCounter;
+  return 0;
 }
 
 async function part2(): Promise<number> {
   const lines = await readLines(DAY);
   
-  let dialPointer = 50;
-  const dialerLength = 100;
-  let dialerPointingCounter = 0;
-
-  for (const rotationInstruction of lines) {
-    const direction = rotationInstruction[0];
-    const steps = parseInt(rotationInstruction.slice(1));
-
-    if (direction === 'L') {
-      const oldPosition = dialPointer;
-      dialPointer = dialPointer - steps;
-      if (dialPointer <= 0) {
-        const crossedZero = oldPosition > 0 ? 1 : 0;
-        dialerPointingCounter += crossedZero + Math.floor(Math.abs(dialPointer) / dialerLength);
-      }
-    } else {
-      dialPointer = dialPointer + steps;
-      dialerPointingCounter += Math.floor(dialPointer / dialerLength);
-    }
-
-    dialPointer = ((dialPointer % dialerLength) + dialerLength) % dialerLength;
-  }
+  // TODO: Implement part 2
   
-  return dialerPointingCounter;
+  return 0;
 }
 
 // Main execution
