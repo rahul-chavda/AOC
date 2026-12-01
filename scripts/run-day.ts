@@ -7,8 +7,8 @@
 
 const day = parseInt(process.argv[2]);
 
-if (!day || day < 1 || day > 25) {
-  console.error("❌ Please provide a valid day number (1-25)");
+if (!day || day < 1 || day > 12) {
+  console.error("❌ Please provide a valid day number (1-12)");
   console.error("   Usage: bun run day <day_number>");
   process.exit(1);
 }
