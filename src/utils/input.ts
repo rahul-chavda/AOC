@@ -28,8 +28,8 @@ export async function readLines(day: number, useExample: boolean = false): Promi
 /**
  * Read input and split into number array (one number per line)
  */
-export async function readNumbers(day: number): Promise<number[]> {
-  const lines = await readLines(day);
+export async function readNumbers(day: number, useExample: boolean = false): Promise<number[]> {
+  const lines = await readLines(day, useExample);
   return lines.map(Number);
 }
 

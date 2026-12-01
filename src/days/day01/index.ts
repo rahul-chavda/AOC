@@ -1,21 +1,38 @@
-import { readLines, sum, parseNumbers } from "../../utils/input.ts";
+import { readNumbers } from "../../utils/input.ts";
 
 const DAY = 1;
 
 async function part1(): Promise<number> {
-  const lines = await readLines(DAY);
-  
-  // TODO: Implement part 1
-  console.log("Sample input:", lines.slice(0, 5));
-  
-  return 0;
+  const inputs = await readNumbers(DAY, false);
+  const idsMap = new Map<number, number>();
+
+  for (const id of inputs) {
+    idsMap.set(id, (idsMap.get(id) || 0) + 1);
+  }
+
+  const [gizmos, contraptions, apparatuses] = [...idsMap.entries()]
+    .sort(([, countA], [, countB]) => countB - countA)
+
+  // console.log(gizmos, contraptions, apparatuses);
+
+  return gizmos[0] * contraptions[0] * apparatuses[0];
 }
 
 async function part2(): Promise<number> {
-  const lines = await readLines(DAY);
-  
-  // TODO: Implement part 2
-  
+  const inputs = await readNumbers(DAY, false);
+  const idsMap = new Map<number, number>();
+
+  for (const id of inputs) {
+    idsMap.set(id, (idsMap.get(id) || 0) + 1);
+  }
+
+  const [thingamabobs, thingamajigs, screws] = [...idsMap.entries()]
+    .sort(([, countA], [, countB]) => countA - countB)
+
+  // console.log(thingamabobs, thingamajigs, screws);
+
+  return thingamabobs[0] * thingamajigs[0] * screws[0];
+
   return 0;
 }
 
