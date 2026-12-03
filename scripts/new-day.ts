@@ -16,6 +16,7 @@ if (!day || day < 1 || day > 12) {
 const dayStr = day.toString().padStart(2, "0");
 const dayDir = `src/days/day${dayStr}`;
 const inputFile = `src/inputs/day${dayStr}.txt`;
+const inputExampleFile = `src/inputs/day${dayStr}-example.txt`;
 
 // Check if day already exists
 const dirExists = await Bun.file(`${dayDir}/index.ts`).exists();
@@ -72,6 +73,12 @@ await Bun.write(`${dayDir}/index.ts`, template);
 const inputExists = await Bun.file(inputFile).exists();
 if (!inputExists) {
   await Bun.write(inputFile, "Paste your puzzle input here\n");
+}
+
+// Create empty example input file if it doesn't exist
+const inputExampleExists = await Bun.file(inputExampleFile).exists();
+if (!inputExampleExists) {
+  await Bun.write(inputExampleFile, "Paste your example input here\n");
 }
 
 console.log(`✨ Created Day ${day} template!`);
